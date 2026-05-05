@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold text-gray-700">Productos</h1>
+
+    <a href="/create"
+       class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 flex items-center gap-2 shadow">
+
+        <!-- PLUS -->
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+             viewBox="0 0 24 24" stroke-width="1.5"
+             stroke="currentColor" class="w-5 h-5">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 4.5v15m7.5-7.5h-15"/>
+        </svg>
+
+        Nuevo
+    </a>
+</div>
+
+<table class="w-full border-collapse">
+    <thead>
+        <tr class="bg-gray-200 text-gray-600">
+            <th class="p-3 text-left">Nombre</th>
+            <th class="p-3 text-left">Precio</th>
+            <th class="p-3 text-left">Stock</th>
+            <th class="p-3 text-center">Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for p in products %}
+        <tr class="border-b hover:bg-gray-50 transition">
+
+            <td class="p-3">{{ p.name }}</td>
+
+            <td class="p-3">${{ p.price }}</td>
+
+            <td class="p-3">
+                {% if p.stock > 0 %}
+                    <span class="bg-green-100 text-green-600 px-2 py-1 rounded text-sm">
+                        {{ p.stock }}
+                    </span>
+                {% else %}
+                    <span class="bg-red-100 text-red-600 px-2 py-1 rounded text-sm">
+                        Sin stock
+                    </span>
+                {% endif %}
+            </td>
+
+            <td class="p-3 text-center">
+                <div class="flex justify-center gap-4">
+
+                    <!-- EDIT -->
+                    <a href="/edit/{{ p.id }}"
+                       class="text-blue-500 hover:text-blue-700">
+
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                             viewBox="0 0 24 24" stroke-width="1.5"
+                             stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M16.862 4.487l1.687-1.688a1.875
+                                  1.875 0 112.652 2.652L6.832
+                                  19.82a4.5 4.5 0 01-1.897
+                                  1.13L2.25 21.75l.8-2.685a4.5
+                                  4.5 0 011.13-1.897l11.682-11.681z"/>
+                        </svg>
+
+                    </a>
+
+                    <!-- DELETE -->
+                    <a href="/delete/{{ p.id }}"
+                       onclick="return confirm('¿Eliminar?')"
+                       class="text-red-500 hover:text-red-700">
+
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                             viewBox="0 0 24 24" stroke-width="1.5"
+                             stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M6 7.5h12m-9 0V6a1.5
+                                  1.5 0 011.5-1.5h3A1.5
+                                  1.5 0 0115 6v1.5m-9
+                                  0v12A2.25 2.25 0 008.25
+                                  21.75h7.5A2.25 2.25 0
+                                  0018 19.5v-12"/>
+                        </svg>
+
+                    </a>
+
+                </div>
+            </td>
+
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
